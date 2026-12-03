@@ -482,6 +482,10 @@ ul, ol { margin: 0; padding: 0; }
 }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: var(--shadow); }
 
+/* Une petite carte seule sur sa ligne prend toute la largeur
+   (les cartes larges sont en nombre pair, en tête de grille). */
+.card:not(.card-wide):last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .card-wide {
   grid-column: 1 / -1;
   display: grid;
